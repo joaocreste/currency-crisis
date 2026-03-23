@@ -1,0 +1,1373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Currency Crises — HBS Analysis</title>
+<link href="https://fonts.googleapis.com/css2?family=Financier+Display:wght@400;700&family=Merriweather:ital,wght@0,300;0,400;0,700;1,300;1,400&family=Metric:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;1,8..60,300;1,8..60,400&family=Source+Sans+3:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ft-cream: #FFF1E5;
+  --ft-cream2: #FAE6D3;
+  --ft-cream3: #F2D9C0;
+  --ft-pink: #E9DDD4;
+  --ft-black: #1A1A1A;
+  --ft-dark: #33302E;
+  --ft-mid: #66605A;
+  --ft-light: #9A948E;
+  --ft-rule: rgba(26,26,26,0.15);
+  --ft-rule-dark: rgba(26,26,26,0.3);
+  --ft-red: #C0392B;
+  --ft-teal: #0D7680;
+  --ft-amber: #9E5400;
+  --ft-green: #195718;
+  --ft-col: 680px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--ft-cream);
+  color: var(--ft-black);
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-weight: 300;
+  font-size: 18px;
+  line-height: 1.7;
+}
+
+/* ── TOP BAR ── */
+.topbar {
+  background: var(--ft-black);
+  color: var(--ft-cream);
+  padding: 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.topbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 32px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.topbar-brand {
+  font-family: 'Source Sans 3', sans-serif;
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ft-cream);
+}
+
+.topbar-section {
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ft-light);
+}
+
+.topbar-nav {
+  display: flex;
+  gap: 24px;
+  list-style: none;
+}
+
+.topbar-nav a {
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 11px;
+  color: rgba(255,241,229,0.6);
+  text-decoration: none;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: color 0.15s;
+}
+
+.topbar-nav a:hover { color: var(--ft-cream); }
+
+/* ── ARTICLE WRAPPER ── */
+.article {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+/* ── HEADER ── */
+.article-header {
+  padding: 48px 0 0;
+  border-bottom: 3px solid var(--ft-black);
+  margin-bottom: 0;
+}
+
+.kicker {
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ft-teal);
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.kicker::before {
+  content: '';
+  display: inline-block;
+  width: 24px;
+  height: 2px;
+  background: var(--ft-teal);
+}
+
+.article-title {
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: clamp(36px, 5vw, 64px);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  max-width: 900px;
+  margin-bottom: 20px;
+  color: var(--ft-black);
+}
+
+.article-standfirst {
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: 20px;
+  font-weight: 300;
+  font-style: italic;
+  color: var(--ft-mid);
+  max-width: 740px;
+  line-height: 1.55;
+  margin-bottom: 24px;
+}
+
+.article-meta {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 16px 0;
+  border-top: 1px solid var(--ft-rule);
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 12px;
+  color: var(--ft-light);
+}
+
+.meta-author { color: var(--ft-dark); font-weight: 500; }
+.meta-sep { color: var(--ft-rule-dark); }
+
+/* ── LAYOUT: article body ── */
+.article-body {
+  display: grid;
+  grid-template-columns: var(--ft-col) 1fr;
+  gap: 0 64px;
+  padding: 40px 0 80px;
+  align-items: start;
+}
+
+/* main column */
+.main-col { grid-column: 1; }
+
+/* sidebar */
+.sidebar { grid-column: 2; position: sticky; top: 56px; }
+
+/* ── BODY TEXT ── */
+.prose p {
+  margin-bottom: 20px;
+  font-size: 17px;
+  line-height: 1.75;
+  color: var(--ft-dark);
+}
+
+.prose p:first-child::first-letter {
+  font-size: 72px;
+  font-weight: 600;
+  line-height: 0.85;
+  float: left;
+  margin-right: 8px;
+  margin-top: 6px;
+  color: var(--ft-black);
+  font-family: 'Source Serif 4', Georgia, serif;
+}
+
+/* ── SECTION HEADS ── */
+.section-head {
+  margin: 48px 0 20px;
+  padding-top: 24px;
+  border-top: 2px solid var(--ft-black);
+}
+
+.section-label {
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ft-light);
+  margin-bottom: 6px;
+}
+
+.section-head h2 {
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: clamp(22px, 3vw, 30px);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--ft-black);
+}
+
+/* ── PULL QUOTE ── */
+.pull-quote {
+  margin: 32px 0;
+  padding: 24px 0 24px 24px;
+  border-left: 3px solid var(--ft-teal);
+}
+
+.pull-quote p {
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: 22px;
+  font-weight: 300;
+  font-style: italic;
+  line-height: 1.45;
+  color: var(--ft-dark);
+  margin: 0;
+}
+
+.pull-quote p::first-letter { font-size: inherit; float: none; margin: 0; }
+
+/* ── DATA CALLOUT ── */
+.data-callout {
+  background: var(--ft-cream2);
+  border-top: 3px solid var(--ft-black);
+  padding: 20px 24px;
+  margin: 28px 0;
+}
+
+.dc-label {
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ft-light);
+  margin-bottom: 8px;
+}
+
+.dc-number {
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: 48px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--ft-black);
+}
+
+.dc-desc {
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 13px;
+  color: var(--ft-mid);
+  margin-top: 6px;
+  line-height: 1.5;
+}
+
+/* ── INLINE DATA ROW ── */
+.data-row {
+  display: flex;
+  gap: 0;
+  border-top: 1px solid var(--ft-rule-dark);
+  border-bottom: 1px solid var(--ft-rule-dark);
+  margin: 28px 0;
+}
+
+.dr-cell {
+  flex: 1;
+  padding: 16px 20px;
+  border-right: 1px solid var(--ft-rule);
+  text-align: center;
+}
+
+.dr-cell:last-child { border-right: none; }
+.dr-cell:first-child { text-align: left; padding-left: 0; }
+
+.dr-num {
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1;
+  display: block;
+}
+
+.dr-lbl {
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 11px;
+  color: var(--ft-light);
+  margin-top: 4px;
+  display: block;
+  line-height: 1.4;
+}
+
+.c-red { color: var(--ft-red); }
+.c-teal { color: var(--ft-teal); }
+.c-amber { color: var(--ft-amber); }
+.c-green { color: var(--ft-green); }
+
+/* ── TIMELINE TABLE ── */
+.ft-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  margin: 24px 0;
+}
+
+.ft-table caption {
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ft-light);
+  text-align: left;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--ft-black);
+  margin-bottom: 0;
+  caption-side: top;
+}
+
+.ft-table thead th {
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ft-light);
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--ft-rule-dark);
+}
+
+.ft-table thead th:first-child { padding-left: 0; }
+
+.ft-table tbody td {
+  padding: 12px 12px;
+  border-bottom: 1px solid var(--ft-rule);
+  color: var(--ft-dark);
+  vertical-align: top;
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+.ft-table tbody td:first-child { padding-left: 0; }
+.ft-table tbody tr:last-child td { border-bottom: none; }
+.ft-table tbody tr:hover td { background: var(--ft-cream2); }
+
+.td-bold { font-weight: 600; color: var(--ft-black); }
+.td-mono {
+  font-family: 'Source Sans 3', sans-serif;
+  font-weight: 600;
+  font-size: 13px;
+}
+
+/* ── PILL TAGS ── */
+.pill {
+  display: inline-block;
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 2px;
+}
+
+.pill-r { background: rgba(192,57,43,0.1); color: var(--ft-red); }
+.pill-a { background: rgba(158,84,0,0.1); color: var(--ft-amber); }
+.pill-g { background: rgba(13,118,128,0.1); color: var(--ft-teal); }
+.pill-k { background: rgba(26,26,26,0.08); color: var(--ft-mid); }
+
+/* ── COUNTRY TABS ── */
+.country-nav {
+  display: flex;
+  gap: 0;
+  border-bottom: 2px solid var(--ft-black);
+  margin: 32px 0 28px;
+  overflow-x: auto;
+}
+
+.ctab {
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 10px 20px;
+  cursor: pointer;
+  color: var(--ft-light);
+  border: none;
+  background: none;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -2px;
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+
+.ctab:hover { color: var(--ft-black); background: var(--ft-cream2); }
+.ctab.on { color: var(--ft-teal); border-bottom-color: var(--ft-teal); }
+
+.cpanel { display: none; }
+.cpanel.on { display: block; }
+
+/* ── COUNTRY HEADER ── */
+.c-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--ft-rule);
+  gap: 20px;
+}
+
+.c-title-block {}
+
+.c-letter {
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: 56px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--ft-cream3);
+  margin-bottom: -4px;
+}
+
+.c-name {
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--ft-black);
+}
+
+.c-desc {
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 12px;
+  color: var(--ft-mid);
+  margin-top: 4px;
+}
+
+.c-verdict {
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 6px 14px;
+  border: 1.5px solid;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.cv-r { color: var(--ft-red); border-color: var(--ft-red); }
+.cv-a { color: var(--ft-amber); border-color: var(--ft-amber); }
+
+/* ── METRICS STRIP ── */
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  background: var(--ft-cream2);
+  border-top: 2px solid var(--ft-black);
+  margin-bottom: 24px;
+}
+
+.metric {
+  padding: 16px 18px;
+  border-right: 1px solid var(--ft-rule-dark);
+}
+
+.metric:last-child { border-right: none; }
+
+.m-label {
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ft-light);
+  margin-bottom: 4px;
+}
+
+.m-val {
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.m-sub {
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 11px;
+  color: var(--ft-light);
+  margin-top: 2px;
+}
+
+/* ── VAR TABLE ── */
+.vt { width: 100%; border-collapse: collapse; font-size: 13px; margin-bottom: 8px; }
+
+.vt thead th {
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ft-light);
+  padding: 8px 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--ft-rule-dark);
+}
+
+.vt thead th:first-child { padding-left: 0; }
+
+.vt tbody td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--ft-rule);
+  color: var(--ft-mid);
+  vertical-align: top;
+  font-family: 'Source Sans 3', sans-serif;
+  line-height: 1.5;
+}
+
+.vt tbody td:first-child { padding-left: 0; }
+.vt tbody tr:last-child td { border-bottom: none; }
+.vt tbody tr:hover td { background: var(--ft-cream2); }
+
+.vt-group td {
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ft-teal);
+  padding: 16px 12px 4px 0;
+  border-bottom: 1px solid var(--ft-rule);
+  background: transparent;
+}
+
+.vt-nm { color: var(--ft-black) !important; font-weight: 500 !important; }
+.vt-mono { font-family: 'Source Sans 3', sans-serif !important; font-size: 12px !important; font-weight: 600 !important; }
+.vt-note { font-size: 12px !important; line-height: 1.55 !important; }
+
+/* ── MATRIX ── */
+.matrix-wrap { overflow-x: auto; margin: 24px 0; }
+
+.mtbl { width: 100%; border-collapse: collapse; min-width: 500px; }
+
+.mtbl thead th {
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ft-light);
+  padding: 8px 12px;
+  text-align: center;
+  border-bottom: 2px solid var(--ft-black);
+}
+
+.mtbl thead th:first-child { text-align: left; padding-left: 0; }
+
+.mtbl tbody td {
+  padding: 10px 12px;
+  text-align: center;
+  border-bottom: 1px solid var(--ft-rule);
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 13px;
+  color: var(--ft-mid);
+}
+
+.mtbl tbody td:first-child {
+  text-align: left;
+  padding-left: 0;
+  font-size: 13px;
+  color: var(--ft-dark);
+}
+
+.mtbl tbody tr:last-child td { border-bottom: none; }
+.mtbl tbody tr:hover td { background: var(--ft-cream2); }
+
+.dot {
+  display: inline-block;
+  width: 16px; height: 16px;
+  border-radius: 50%;
+}
+
+.dot-r { background: rgba(192,57,43,0.2); border: 2px solid var(--ft-red); }
+.dot-a { background: rgba(158,84,0,0.15); border: 2px solid var(--ft-amber); }
+.dot-g { background: rgba(13,118,128,0.12); border: 2px solid var(--ft-teal); }
+
+/* ── SIDEBAR ── */
+.sb-block {
+  border-top: 2px solid var(--ft-black);
+  padding: 20px 0;
+  margin-bottom: 28px;
+}
+
+.sb-label {
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ft-light);
+  margin-bottom: 16px;
+}
+
+.sb-stat {
+  margin-bottom: 20px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--ft-rule);
+}
+
+.sb-stat:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+
+.sb-num {
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: 40px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--ft-black);
+}
+
+.sb-desc {
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 13px;
+  color: var(--ft-mid);
+  margin-top: 6px;
+  line-height: 1.5;
+}
+
+.sb-mini {
+  margin-bottom: 14px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--ft-rule);
+}
+
+.sb-mini:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+
+.sb-mini-label {
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ft-light);
+  margin-bottom: 3px;
+}
+
+.sb-mini-val {
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.sb-mini-sub {
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 11px;
+  color: var(--ft-light);
+  margin-top: 2px;
+}
+
+/* ── SCORE CARDS ── */
+.score-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0;
+  border-top: 2px solid var(--ft-black);
+  margin: 24px 0 48px;
+}
+
+.sc {
+  padding: 20px 16px;
+  border-right: 1px solid var(--ft-rule);
+  transition: background 0.15s;
+}
+
+.sc:last-child { border-right: none; }
+.sc:hover { background: var(--ft-cream2); }
+
+.sc-letter {
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: 44px;
+  font-weight: 600;
+  color: var(--ft-cream3);
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.sc-id {
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 10px;
+  color: var(--ft-light);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 10px;
+  line-height: 1.5;
+}
+
+.sc-verdict {
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 3px 8px;
+  margin-bottom: 12px;
+  display: inline-block;
+}
+
+.sc-text {
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 12px;
+  color: var(--ft-mid);
+  line-height: 1.6;
+}
+
+/* ── LEGEND ── */
+.legend {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin: 12px 0 24px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 11px;
+  color: var(--ft-mid);
+}
+
+/* ── FOOTER ── */
+footer {
+  background: var(--ft-black);
+  color: var(--ft-cream);
+  padding: 32px;
+  margin-top: 0;
+}
+
+.foot-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.foot-text {
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 11px;
+  color: rgba(255,241,229,0.5);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  line-height: 1.7;
+}
+
+/* ── DIVIDERS ── */
+hr.section-rule {
+  border: none;
+  border-top: 1px solid var(--ft-rule-dark);
+  margin: 48px 0;
+}
+
+/* ── TIMELINE INLINE ── */
+.timeline-list { list-style: none; margin: 24px 0; }
+
+.tl-entry {
+  display: grid;
+  grid-template-columns: 60px 1fr;
+  gap: 0 20px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--ft-rule);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.tl-entry.vis { opacity: 1; transform: translateY(0); }
+.tl-entry:last-child { border-bottom: none; }
+
+.tl-year {
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--ft-teal);
+  padding-top: 2px;
+  line-height: 1;
+}
+
+.tl-body {}
+
+.tl-event {
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: 17px;
+  font-weight: 600;
+  margin-bottom: 6px;
+  line-height: 1.3;
+  color: var(--ft-black);
+}
+
+.tl-text {
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 13.5px;
+  color: var(--ft-mid);
+  line-height: 1.65;
+  margin-bottom: 10px;
+}
+
+.tl-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 960px) {
+  .article-body { grid-template-columns: 1fr; }
+  .sidebar { position: static; grid-column: 1; margin-top: 0; }
+  .score-grid { grid-template-columns: 1fr 1fr; }
+  .metrics { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 600px) {
+  .article { padding: 0 16px; }
+  .topbar-inner { padding: 10px 16px; }
+  .topbar-nav { display: none; }
+  .score-grid { grid-template-columns: 1fr; }
+  .metrics { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="topbar-brand">Harvard Business School · Case 9-799-088</div>
+    <div class="topbar-section">International Economics</div>
+    <ul class="topbar-nav">
+      <li><a href="#history">History</a></li>
+      <li><a href="#devaluations">Devaluations</a></li>
+      <li><a href="#countries">Countries</a></li>
+      <li><a href="#matrix">Matrix</a></li>
+    </ul>
+  </div>
+</div>
+
+<!-- ARTICLE -->
+<div class="article">
+
+  <!-- HEADER -->
+  <div class="article-header">
+    <div class="kicker">Currency Crises · Academic Case Analysis</div>
+    <h1 class="article-title">The anatomy of exchange rate collapse: lessons from six decades of currency crises</h1>
+    <p class="article-standfirst">From the fall of Bretton Woods to the Asian contagion of 1997, recurring patterns of misalignment, deficit, and speculative attack reveal why fixed exchange rates so frequently end in crisis — and which economies are most at risk today.</p>
+    <div class="article-meta">
+      <span class="meta-author">Kennedy &amp; Irwin</span>
+      <span class="meta-sep">·</span>
+      <span>Harvard Business School</span>
+      <span class="meta-sep">·</span>
+      <span>Case 9-799-088 · International Financial Statistics, IMF</span>
+    </div>
+  </div>
+
+  <!-- BODY -->
+  <div class="article-body">
+
+    <!-- MAIN COLUMN -->
+    <div class="main-col">
+
+      <!-- INTRO PROSE -->
+      <div class="prose">
+        <p>Currency crises are not rare anomalies. Paul Krugman estimated in 1999 that a major crisis occurs on average once every 19 months — a rhythm that has held with uncomfortable consistency since the collapse of the Bretton Woods system in 1971. Yet despite their frequency, each episode arrives with the force of surprise, destroying reserves, contracting economies, and exposing the fragility of policy frameworks that appeared stable for years.</p>
+
+        <p>This analysis draws on HBS case 9-799-088 to examine six landmark crises and assess the vulnerability of five unidentified economies across the variables that most reliably precede collapse: current account position, foreign reserve adequacy, real exchange rate overvaluation, inflation, fiscal balance, tax capacity, and debt cost.</p>
+      </div>
+
+      <!-- KEY STATS INLINE -->
+      <div class="data-row">
+        <div class="dr-cell">
+          <span class="dr-num" style="color:var(--ft-black);">19 mo</span>
+          <span class="dr-lbl">Average interval between major currency crises (Krugman, 1999)</span>
+        </div>
+        <div class="dr-cell">
+          <span class="dr-num c-red">$105bn</span>
+          <span class="dr-lbl">Capital flow reversal in Asian-5 economies between 1996 and 1997</span>
+        </div>
+        <div class="dr-cell">
+          <span class="dr-num c-red">−6.2%</span>
+          <span class="dr-lbl">Mexican GDP contraction in 1995 following the Tequila crisis</span>
+        </div>
+      </div>
+
+      <!-- SECTION: MECHANICS -->
+      <div class="section-head" id="overview">
+        <div class="section-label">01 · Crisis mechanics</div>
+        <h2>Three generations of theory — and why they all still apply</h2>
+      </div>
+
+      <div class="prose">
+        <p>Economists have developed three broad frameworks for understanding currency crises, each born from the failures of its era. <strong>First-generation models</strong>, developed by Krugman in 1979, focus on fiscal fundamentals: governments that finance deficits by printing money will eventually exhaust their foreign reserves, at which point a speculative attack is not just possible but inevitable. The 1982 Mexican crisis fits this template almost perfectly.</p>
+
+        <p><strong>Second-generation models</strong> emerged from the European Monetary System crisis of 1992, where several currencies were driven from their pegs despite relatively sound fundamentals. The key insight is that multiple equilibria can exist simultaneously — a credible peg and a devaluation can both be self-fulfilling, and coordinated speculative attacks can shift an economy between them. The government's willingness to pay the cost of defending the peg is itself an endogenous variable.</p>
+
+        <p><strong>Third-generation models</strong> were prompted by the Asian crisis of 1997, which involved neither obvious fiscal irresponsibility nor simple self-fulfilling pessimism. Instead, currency mismatches on private balance sheets — corporations and banks borrowing in dollars to invest in local-currency assets — created fragility that was invisible in aggregate statistics until capital flows reversed.</p>
+      </div>
+
+      <div class="pull-quote">
+        <p>"Investors began to speculate about a realignment and several EMS currencies faced speculative attacks when they reached the bottom of their trading bands."</p>
+      </div>
+
+      <!-- SECTION: HISTORY -->
+      <div class="section-head" id="history">
+        <div class="section-label">02 · Historical record</div>
+        <h2>Six crises, five decades, one recurring pattern</h2>
+      </div>
+
+      <div class="prose">
+        <p>Each of the six episodes reviewed here exhibits a recognisable sequence: a fixed or semi-fixed exchange rate accumulates overvaluation; current account deficits widen; reserves thin; confidence weakens; capital flees; the peg breaks.</p>
+      </div>
+
+      <ul class="timeline-list">
+        <li class="tl-entry">
+          <div class="tl-year">1971</div>
+          <div class="tl-body">
+            <div class="tl-event">Collapse of the Bretton Woods system</div>
+            <p class="tl-text">The gold-dollar system established in 1944 buckled under persistent US current account deficits. As foreign central banks exchanged dollar reserves for gold, US gold stocks drained. Nixon suspended convertibility in August 1971, ending the postwar era of fixed exchange rates among industrial nations.</p>
+            <div class="tl-tags"><span class="pill pill-k">Reserve Currency</span><span class="pill pill-a">Current Account</span><span class="pill pill-r">System Collapse</span></div>
+          </div>
+        </li>
+        <li class="tl-entry">
+          <div class="tl-year">1982</div>
+          <div class="tl-body">
+            <div class="tl-event">Mexico — Peso crisis and Latin American debt contagion</div>
+            <p class="tl-text">Years of fixed nominal rates during accelerating inflation produced substantial real appreciation. Capital flight of $17–23bn preceded a 68% devaluation in February 1982. Mexico then suspended international loan payments, triggering a regional debt crisis across Latin America.</p>
+            <div class="tl-tags"><span class="pill pill-r">−68% Devaluation</span><span class="pill pill-r">Debt Default</span><span class="pill pill-a">Capital Flight $23bn</span></div>
+          </div>
+        </li>
+        <li class="tl-entry">
+          <div class="tl-year">1992</div>
+          <div class="tl-body">
+            <div class="tl-event">European Monetary System — Black Wednesday</div>
+            <p class="tl-text">German reunification spending forced the Bundesbank to tighten policy, imposing an intolerable cost on EMS members already in recession. The Bank of England raised rates from 10% to 15% in a single day before abandoning the peg. Italy also withdrew. Both subsequently outgrew those that remained — prompting some scholars to call the exit a "positive event."</p>
+            <div class="tl-tags"><span class="pill pill-g">EMS Exit</span><span class="pill pill-a">Rate Defence 15%</span><span class="pill pill-r">Speculative Attack</span></div>
+          </div>
+        </li>
+        <li class="tl-entry">
+          <div class="tl-year">1994</div>
+          <div class="tl-body">
+            <div class="tl-event">Mexico — Tequila crisis</div>
+            <p class="tl-text">Despite celebrated market reforms, Mexico's current account deficit reached $29bn while reserves fell to $12.5bn against $27bn in short-term dollar-denominated Tesobono debt. Political assassinations accelerated outflows. The forced float of December 1994 drove interest rates to 80% and contracted GDP by 6.2% in 1995.</p>
+            <div class="tl-tags"><span class="pill pill-r">Forced Float</span><span class="pill pill-r">GDP −6.2%</span><span class="pill pill-a">Tesobono Mismatch</span></div>
+          </div>
+        </li>
+        <li class="tl-entry">
+          <div class="tl-year">1997</div>
+          <div class="tl-body">
+            <div class="tl-event">Southeast Asian financial crisis</div>
+            <p class="tl-text">Capital inflows to the Asian-5 averaged 6.7% of GDP through the mid-1990s, masking rising current account deficits and real appreciation. Thailand floated the baht on 2 July 1997, triggering regional contagion. Net private flows reversed from +$93bn to −$12.1bn in a single year across Indonesia, South Korea, Malaysia, the Philippines, and Thailand.</p>
+            <div class="tl-tags"><span class="pill pill-r">$105bn Reversal</span><span class="pill pill-r">Contagion</span><span class="pill pill-a">Currency Mismatch</span></div>
+          </div>
+        </li>
+      </ul>
+
+      <!-- SECTION: DEVALUATIONS -->
+      <div class="section-head" id="devaluations">
+        <div class="section-label">03 · Crisis episodes</div>
+        <h2>All devaluations exceeding 10% — including the five case countries</h2>
+      </div>
+
+      <div class="prose">
+        <p>The 10% threshold within a single week is used here as a working definition of a currency crisis. Below is every episode meeting that criterion identified in the case, including two of the five anonymous country exhibits.</p>
+      </div>
+
+      <table class="ft-table">
+        <caption>Exchange rate episodes exceeding 10% devaluation</caption>
+        <thead>
+          <tr>
+            <th>Country</th>
+            <th>Period</th>
+            <th>Event</th>
+            <th>Scale</th>
+            <th>Trigger</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="td-bold">Mexico</td><td>Feb 1982</td><td>Peso devalued</td><td class="td-mono c-red">−68%</td><td>Capital flight, real overvaluation, oil shock</td></tr>
+          <tr><td class="td-bold">Mexico</td><td>Dec 1982</td><td>Second devaluation</td><td class="td-mono c-red">−100%</td><td>Loan suspension, continued panic</td></tr>
+          <tr><td class="td-bold">Italy</td><td>Sep 1992</td><td>Lira devalued + EMS exit</td><td class="td-mono c-amber">−7% + exit</td><td>EMS attack, Bundesbank pressure</td></tr>
+          <tr><td class="td-bold">United Kingdom</td><td>Sep 1992</td><td>Pound exits EMS</td><td class="td-mono c-amber">&gt;10% rapid</td><td>Black Wednesday speculative attack</td></tr>
+          <tr><td class="td-bold">Mexico</td><td>Dec 1994</td><td>Peso free float</td><td class="td-mono c-red">Sharp collapse</td><td>Reserve depletion, Tesobono rollover</td></tr>
+          <tr><td class="td-bold">Thailand</td><td>Jul 1997</td><td>Baht floated</td><td class="td-mono c-red">&gt;15%</td><td>Property collapse, current account</td></tr>
+          <tr><td class="td-bold">Philippines</td><td>Jul 1997</td><td>Peso floated</td><td class="td-mono c-amber">&gt;10%</td><td>Contagion from Thailand</td></tr>
+          <tr><td class="td-bold">Malaysia</td><td>1997</td><td>Ringgit depreciation</td><td class="td-mono c-amber">&gt;10%</td><td>Capital flow reversal</td></tr>
+          <tr><td class="td-bold">Indonesia</td><td>Aug 1997</td><td>Rupiah peg abandoned</td><td class="td-mono c-red">&gt;20%</td><td>Bank failures, capital flight</td></tr>
+          <tr><td class="td-bold">South Korea</td><td>Dec 1997</td><td>Won bands eliminated</td><td class="td-mono c-red">&gt;15%</td><td>Corporate debt crisis, contagion</td></tr>
+          <tr><td class="td-bold" style="color:var(--ft-teal);">Country B (exhibit)</td><td>Year −4</td><td>FX index 100 → 8.68</td><td class="td-mono c-red">−91%</td><td>Hyperinflationary collapse, pre-reform</td></tr>
+          <tr><td class="td-bold" style="color:#7040a0;">Country E (exhibit)</td><td>Year −4</td><td>FX index 100 → 77.6</td><td class="td-mono c-red">−22%</td><td>Transition devaluation, crawling peg shift</td></tr>
+        </tbody>
+      </table>
+
+      <!-- SECTION: COUNTRY ANALYSIS -->
+      <div class="section-head" id="countries">
+        <div class="section-label">04 · Country profiles</div>
+        <h2>Five unidentified economies assessed across nine risk variables</h2>
+      </div>
+
+      <div class="prose">
+        <p>The five countries below are drawn from exhibits 7–11 of the case. Each is assessed against the key structural variables that most reliably precede currency crises: current account balance, reserve adequacy, nominal and real exchange rate trajectory, inflation, fiscal balance, revenue capacity, and debt cost.</p>
+      </div>
+
+      <div class="country-nav">
+        <button class="ctab on" onclick="showC('a',this)">Country A</button>
+        <button class="ctab" onclick="showC('b',this)">Country B</button>
+        <button class="ctab" onclick="showC('c',this)">Country C</button>
+        <button class="ctab" onclick="showC('d',this)">Country D</button>
+        <button class="ctab" onclick="showC('e',this)">Country E</button>
+      </div>
+
+      <!-- COUNTRY A -->
+      <div id="cp-a" class="cpanel on">
+        <div class="c-header">
+          <div class="c-title-block">
+            <div class="c-letter">A</div>
+            <div class="c-name">United Kingdom, ~1990–92</div>
+            <div class="c-desc">Industrialised OECD · Recently joined EMS cooperative arrangement · Economy in recession</div>
+          </div>
+          <div class="c-verdict cv-a">Medium risk</div>
+        </div>
+        <div class="metrics">
+          <div class="metric"><div class="m-label">Current account</div><div class="m-val c-amber">−1.32%</div><div class="m-sub">of GDP at y0</div></div>
+          <div class="metric"><div class="m-label">FX reserves</div><div class="m-val">3.89%</div><div class="m-sub">GDP · 2.5 months imports</div></div>
+          <div class="metric"><div class="m-label">Real rate ε (y0)</div><div class="m-val c-amber">105.8</div><div class="m-sub">+5.8% appreciation</div></div>
+          <div class="metric"><div class="m-label">Inflation</div><div class="m-val c-amber">5.9%</div><div class="m-sub">vs EMS anchor ~2%</div></div>
+        </div>
+        <table class="vt">
+          <thead><tr><th style="width:22%">Variable</th><th style="width:14%">Year 0</th><th style="width:15%">Trend</th><th style="width:9%">Signal</th><th>Assessment</th></tr></thead>
+          <tbody>
+            <tr class="vt-group"><td colspan="5">Currency deficit</td></tr>
+            <tr><td class="vt-nm">Current account</td><td class="vt-mono c-amber">−1.32% GDP</td><td>Peaked −4.43%</td><td><span class="pill pill-a">Caution</span></td><td class="vt-note">Persistent deficit, structural trade shortfall every year. Improving at y0 but history of widening undermines credibility of the newly joined peg.</td></tr>
+            <tr><td class="vt-nm">Trade balance</td><td class="vt-mono c-amber">−1.70% GDP</td><td>Chronic negative</td><td><span class="pill pill-a">Caution</span></td><td class="vt-note">No trade surplus in the data window. Competitiveness eroded by real appreciation and inflation above the EMS anchor.</td></tr>
+            <tr class="vt-group"><td colspan="5">Foreign currency reserves</td></tr>
+            <tr><td class="vt-nm">FX reserves</td><td class="vt-mono">3.89% GDP</td><td>Stable ~3–5%</td><td><span class="pill pill-a">Caution</span></td><td class="vt-note">Only 2.5 months import cover. Thin buffer to defend a newly joined peg under speculative pressure. Critical operational vulnerability.</td></tr>
+            <tr class="vt-group"><td colspan="5">Exchange rate (E) and real rate (ε)</td></tr>
+            <tr><td class="vt-nm">Nominal rate</td><td class="vt-mono">95.4</td><td>Broadly stable</td><td><span class="pill pill-g">OK</span></td><td class="vt-note">No major nominal movement. Currency shadowed then formally joined cooperative arrangement ~1 year before y0.</td></tr>
+            <tr><td class="vt-nm">Real effective rate ε</td><td class="vt-mono c-amber">105.8</td><td>+5.8% appreciation</td><td><span class="pill pill-a">Caution</span></td><td class="vt-note">Mild but steady real appreciation. Reduces export competitiveness and makes maintaining the peg increasingly costly over time.</td></tr>
+            <tr><td class="vt-nm">Inflation</td><td class="vt-mono c-amber">5.9%</td><td>Peaked 9.5% at y−1</td><td><span class="pill pill-a">Caution</span></td><td class="vt-note">Substantially above EMS anchor (Germany ~2%). Persistent differential continuously erodes peg viability.</td></tr>
+            <tr class="vt-group"><td colspan="5">Budget deficit · tax · debt cost</td></tr>
+            <tr><td class="vt-nm">Budget balance</td><td class="vt-mono c-amber">−0.99% GDP</td><td>Reversed from +1.55%</td><td><span class="pill pill-a">Caution</span></td><td class="vt-note">Sharp deterioration — surplus to deficit at y0. Reduces room to support the peg and signals domestic economic weakness.</td></tr>
+            <tr><td class="vt-nm">Tax revenues</td><td class="vt-mono c-teal">37.5% GDP</td><td>Stable ~36–37%</td><td><span class="pill pill-g">OK</span></td><td class="vt-note">Strong revenue base typical of a developed economy. Provides meaningful fiscal capacity if needed.</td></tr>
+            <tr><td class="vt-nm">Lending rate</td><td class="vt-mono c-red">11.54%</td><td>Peaked 14.75% at y−1</td><td><span class="pill pill-r">Risk</span></td><td class="vt-note">High real rates (~5.6%). Defending peg via further rate hikes imposes severe cost on a contracting economy — the precise EMS dilemma of 1992.</td></tr>
+            <tr><td class="vt-nm">Domestic credit growth</td><td class="vt-mono c-red">2.4%</td><td>Collapsed from 21.6%</td><td><span class="pill pill-r">Risk</span></td><td class="vt-note">Credit boom unwinding rapidly. GDP already declining 2%. Recession plus high rates makes peg defence politically untenable.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- COUNTRY B -->
+      <div id="cp-b" class="cpanel">
+        <div class="c-header">
+          <div class="c-title-block">
+            <div class="c-letter">B</div>
+            <div class="c-name">Argentina, ~1991–95</div>
+            <div class="c-desc">Post-hyperinflation · Convertibility Plan currency board · 1:1 peg to USD</div>
+          </div>
+          <div class="c-verdict cv-r">Crisis — past</div>
+        </div>
+        <div class="metrics">
+          <div class="metric"><div class="m-label">Real rate ε</div><div class="m-val c-red">340.3</div><div class="m-sub">+240% appreciation post-fix</div></div>
+          <div class="metric"><div class="m-label">Tax revenues</div><div class="m-val c-red">5.5%</div><div class="m-sub">of GDP — critically thin</div></div>
+          <div class="metric"><div class="m-label">Current account</div><div class="m-val c-red">−3.59%</div><div class="m-sub">Reversed from +3.69%</div></div>
+          <div class="metric"><div class="m-label">Inflation</div><div class="m-val c-teal">4.3%</div><div class="m-sub">Fell from &gt;100% — reform working</div></div>
+        </div>
+        <table class="vt">
+          <thead><tr><th style="width:22%">Variable</th><th style="width:14%">Year 0</th><th style="width:15%">Trend</th><th style="width:9%">Signal</th><th>Assessment</th></tr></thead>
+          <tbody>
+            <tr class="vt-group"><td colspan="5">Currency deficit</td></tr>
+            <tr><td class="vt-nm">Current account</td><td class="vt-mono c-red">−3.59% GDP</td><td>Reversed from +3.69%</td><td><span class="pill pill-r">Risk</span></td><td class="vt-note">Rapid swing from surplus to deficit as imports surged post-reform. Growing external vulnerability as trade balance deteriorates each year.</td></tr>
+            <tr><td class="vt-nm">Trade balance</td><td class="vt-mono c-red">−1.50% GDP</td><td>Deteriorated from +6.99%</td><td><span class="pill pill-r">Risk</span></td><td class="vt-note">Trade surplus completely reversed. Real appreciation under the currency board is making exports structurally uncompetitive.</td></tr>
+            <tr class="vt-group"><td colspan="5">Foreign currency reserves</td></tr>
+            <tr><td class="vt-nm">FX reserves</td><td class="vt-mono c-amber">5.08% GDP</td><td>Fell from 8.1%</td><td><span class="pill pill-a">Caution</span></td><td class="vt-note">8.6 months imports — adequate but declining. Currency board legally requires 100% backing; any reserve loss threatens the peg's constitutional basis.</td></tr>
+            <tr class="vt-group"><td colspan="5">Exchange rate (E) and real rate (ε)</td></tr>
+            <tr><td class="vt-nm">Nominal rate</td><td class="vt-mono c-red">4.24 (base=100)</td><td>Collapsed −96%, fixed 1:1</td><td><span class="pill pill-r">Risk</span></td><td class="vt-note">Post-hyperinflation currency board — completely rigid. No devaluation escape valve. Any external shock hits reserves directly and immediately.</td></tr>
+            <tr><td class="vt-nm">Real effective rate ε</td><td class="vt-mono c-red">340.3</td><td>+240% appreciation</td><td><span class="pill pill-r">Risk</span></td><td class="vt-note">Most extreme real appreciation of all five countries. Currency severely overvalued. Export sector structurally disadvantaged for as long as the board holds.</td></tr>
+            <tr><td class="vt-nm">Inflation</td><td class="vt-mono c-teal">4.3%</td><td>Fell from &gt;100%</td><td><span class="pill pill-g">OK</span></td><td class="vt-note">Stabilisation working — rapid disinflation is the reform's primary success. Fragile credibility: one adverse shock could reverse gains.</td></tr>
+            <tr class="vt-group"><td colspan="5">Budget deficit · tax · debt cost</td></tr>
+            <tr><td class="vt-nm">Budget balance</td><td class="vt-mono c-amber">−0.7% GDP</td><td>Small deficit throughout</td><td><span class="pill pill-a">Caution</span></td><td class="vt-note">Modest deficit, but currency board prohibits monetisation. Must finance externally — creates dependency on continued market access.</td></tr>
+            <tr><td class="vt-nm">Tax revenues</td><td class="vt-mono c-red">5.5% GDP</td><td>Very low ~4–6%</td><td><span class="pill pill-r">Risk</span></td><td class="vt-note">Critically thin revenue base. Almost no fiscal capacity to absorb shocks. The most dangerous structural weakness in this profile.</td></tr>
+            <tr><td class="vt-nm">Deposit/MM rates</td><td class="vt-mono c-teal">8%</td><td>Fell from &gt;100%</td><td><span class="pill pill-g">OK</span></td><td class="vt-note">Rates normalising rapidly — genuine positive. Memory of hyperinflation means credibility fragile; one adverse shock could spike rates again.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- COUNTRY C -->
+      <div id="cp-c" class="cpanel">
+        <div class="c-header">
+          <div class="c-title-block">
+            <div class="c-letter">C</div>
+            <div class="c-name">Philippines, ~1993–97</div>
+            <div class="c-desc">Small developing economy · USD peg · Strong capital inflows · Reform programme underway</div>
+          </div>
+          <div class="c-verdict cv-a">Medium-high risk</div>
+        </div>
+        <div class="metrics">
+          <div class="metric"><div class="m-label">Real rate ε</div><div class="m-val c-red">130.2</div><div class="m-sub">+30% — highest of all 5</div></div>
+          <div class="metric"><div class="m-label">FX reserves</div><div class="m-val c-teal">12.23%</div><div class="m-sub">GDP · best buffer of all 5</div></div>
+          <div class="metric"><div class="m-label">Current account</div><div class="m-val c-red">−4.82%</div><div class="m-sub">of GDP — persistent, growing</div></div>
+          <div class="metric"><div class="m-label">Budget</div><div class="m-val c-teal">+0.3%</div><div class="m-sub">GDP — fiscal surplus achieved</div></div>
+        </div>
+        <table class="vt">
+          <thead><tr><th style="width:22%">Variable</th><th style="width:14%">Year 0</th><th style="width:15%">Trend</th><th style="width:9%">Signal</th><th>Assessment</th></tr></thead>
+          <tbody>
+            <tr class="vt-group"><td colspan="5">Currency deficit</td></tr>
+            <tr><td class="vt-nm">Current account</td><td class="vt-mono c-red">−4.82% GDP</td><td>Persistent, worsening</td><td><span class="pill pill-r">Risk</span></td><td class="vt-note">Persistent and growing deficit driven by trade gap of −13.8% of GDP. Covered by capital inflows — any reversal immediately becomes a crisis.</td></tr>
+            <tr><td class="vt-nm">Trade balance</td><td class="vt-mono c-red">−13.83% GDP</td><td>Worsened every year</td><td><span class="pill pill-r">Risk</span></td><td class="vt-note">Very large and continuously widening. Imports at 55% of GDP. Structural competitiveness issue directly tied to 30% real appreciation.</td></tr>
+            <tr class="vt-group"><td colspan="5">Foreign currency reserves</td></tr>
+            <tr><td class="vt-nm">FX reserves</td><td class="vt-mono c-teal">12.23% GDP</td><td>Rising steadily</td><td><span class="pill pill-g">OK</span></td><td class="vt-note">Strong and growing (3.8 months imports). Best buffer of all five. Partly reflects capital inflow accumulation — a double-edged signal.</td></tr>
+            <tr class="vt-group"><td colspan="5">Exchange rate (E) and real rate (ε)</td></tr>
+            <tr><td class="vt-nm">Nominal rate</td><td class="vt-mono c-teal">104.8</td><td>Stable — USD peg</td><td><span class="pill pill-g">OK</span></td><td class="vt-note">Nominal stability, but this is the problem: no adjustment while inflation erodes real competitiveness year by year.</td></tr>
+            <tr><td class="vt-nm">Real effective rate ε</td><td class="vt-mono c-red">130.2</td><td>+30% appreciation</td><td><span class="pill pill-r">Risk</span></td><td class="vt-note">The most deceptive figure in this case. Nominal stability masks the largest real appreciation of all five countries. Classic pre-crisis overvaluation configuration.</td></tr>
+            <tr><td class="vt-nm">Inflation</td><td class="vt-mono c-amber">8.4%</td><td>Stable ~8–9%</td><td><span class="pill pill-a">Caution</span></td><td class="vt-note">Persistently above USD anchor. Each year this differential compounds real appreciation — the peg is hardwired to lose competitiveness.</td></tr>
+            <tr class="vt-group"><td colspan="5">Budget deficit · tax · debt cost</td></tr>
+            <tr><td class="vt-nm">Budget balance</td><td class="vt-mono c-teal">+0.3% GDP</td><td>Improved to surplus</td><td><span class="pill pill-g">OK</span></td><td class="vt-note">Fiscal discipline achieved for two consecutive years. Government not adding to external financing pressure.</td></tr>
+            <tr><td class="vt-nm">Tax revenues</td><td class="vt-mono c-teal">19.0% GDP</td><td>Stable ~17–19%</td><td><span class="pill pill-g">OK</span></td><td class="vt-note">Adequate revenue base. Fiscal system not a primary vulnerability.</td></tr>
+            <tr><td class="vt-nm">Lending rate / credit</td><td class="vt-mono c-amber">14.9% / +40%</td><td>Rates falling; credit surging</td><td><span class="pill pill-a">Caution</span></td><td class="vt-note">Fastest domestic credit growth of all five (+40%). Risk of asset price inflation that could amplify any capital flow reversal dramatically.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- COUNTRY D -->
+      <div id="cp-d" class="cpanel">
+        <div class="c-header">
+          <div class="c-title-block">
+            <div class="c-letter">D</div>
+            <div class="c-name">South Korea, ~1992–97</div>
+            <div class="c-desc">Export-led OECD newcomer · Crawling peg basket · High-investment growth model</div>
+          </div>
+          <div class="c-verdict cv-a">Medium-high risk</div>
+        </div>
+        <div class="metrics">
+          <div class="metric"><div class="m-label">Current account</div><div class="m-val c-red">−5.03%</div><div class="m-sub">Largest deficit in 7 years</div></div>
+          <div class="metric"><div class="m-label">Investment</div><div class="m-val c-amber">38.8%</div><div class="m-sub">of GDP — external debt financed</div></div>
+          <div class="metric"><div class="m-label">Budget balance</div><div class="m-val c-teal">+0.5%</div><div class="m-sub">GDP — improving surplus</div></div>
+          <div class="metric"><div class="m-label">Real rate ε</div><div class="m-val c-amber">112.1</div><div class="m-sub">+12% despite nominal fall</div></div>
+        </div>
+        <table class="vt">
+          <thead><tr><th style="width:22%">Variable</th><th style="width:14%">Year 0</th><th style="width:15%">Trend</th><th style="width:9%">Signal</th><th>Assessment</th></tr></thead>
+          <tbody>
+            <tr class="vt-group"><td colspan="5">Currency deficit</td></tr>
+            <tr><td class="vt-nm">Current account</td><td class="vt-mono c-red">−5.03% GDP</td><td>Largest ever deficit</td><td><span class="pill pill-r">Risk</span></td><td class="vt-note">The most alarming signal. Reversed from surplus just three years ago to the largest deficit in seven years. Primary crisis warning.</td></tr>
+            <tr><td class="vt-nm">Trade balance</td><td class="vt-mono c-red">−3.27% GDP</td><td>Deteriorating sharply</td><td><span class="pill pill-r">Risk</span></td><td class="vt-note">From surplus (+0.70%) to largest deficit in the data window. Export growth slowing while import-intensive investment booms.</td></tr>
+            <tr class="vt-group"><td colspan="5">Foreign currency reserves</td></tr>
+            <tr><td class="vt-nm">FX reserves</td><td class="vt-mono c-teal">7.4% GDP</td><td>Growing steadily</td><td><span class="pill pill-g">OK</span></td><td class="vt-note">2.8 months import cover. Adequate but not exceptional given the scale of external financing needs generated by high investment.</td></tr>
+            <tr class="vt-group"><td colspan="5">Exchange rate (E) and real rate (ε)</td></tr>
+            <tr><td class="vt-nm">Nominal rate</td><td class="vt-mono c-teal">91.2</td><td>Gradual −8.8%</td><td><span class="pill pill-g">OK</span></td><td class="vt-note">Managed crawling peg provides gradual adjustment — but insufficient to offset the domestic inflation differential.</td></tr>
+            <tr><td class="vt-nm">Real effective rate ε</td><td class="vt-mono c-amber">112.1</td><td>+12% appreciation</td><td><span class="pill pill-a">Caution</span></td><td class="vt-note">Real appreciation despite nominal depreciation — inflation outpacing the crawl. Export competitiveness gradually eroding.</td></tr>
+            <tr><td class="vt-nm">Inflation</td><td class="vt-mono c-teal">5.0%</td><td>Declining from 9.3%</td><td><span class="pill pill-g">OK</span></td><td class="vt-note">Well controlled and declining. Not a primary driver here. Consistent with successful export-led development model.</td></tr>
+            <tr class="vt-group"><td colspan="5">Budget deficit · tax · debt cost</td></tr>
+            <tr><td class="vt-nm">Budget balance</td><td class="vt-mono c-teal">+0.5% GDP</td><td>Improving to surplus</td><td><span class="pill pill-g">OK</span></td><td class="vt-note">Fiscal position healthy and improving. Risk lies entirely in the private and corporate sector external borrowing.</td></tr>
+            <tr><td class="vt-nm">Tax revenues</td><td class="vt-mono c-teal">21.8% GDP</td><td>Rising steadily</td><td><span class="pill pill-g">OK</span></td><td class="vt-note">Revenue growing with economy. Strong and improving fiscal capacity.</td></tr>
+            <tr><td class="vt-nm">Lending rate / ext. debt</td><td class="vt-mono c-amber">8.8% / rising</td><td>Stable rate; debt rising</td><td><span class="pill pill-a">Caution</span></td><td class="vt-note">Moderate lending rates. But 38.8% GDP investment financed by rising external private borrowing — precisely the dynamic that triggered the 1997 Asian crisis.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- COUNTRY E -->
+      <div id="cp-e" class="cpanel">
+        <div class="c-header">
+          <div class="c-title-block">
+            <div class="c-letter">E</div>
+            <div class="c-name">Poland, ~1990–96</div>
+            <div class="c-desc">Post-communist transition · Crawling peg · Shock therapy stabilisation · OECD newcomer</div>
+          </div>
+          <div class="c-verdict cv-r">High risk</div>
+        </div>
+        <div class="metrics">
+          <div class="metric"><div class="m-label">Real rate ε</div><div class="m-val c-red">135.5</div><div class="m-sub">+35% despite nominal −61%</div></div>
+          <div class="metric"><div class="m-label">Inflation</div><div class="m-val c-red">20.1%</div><div class="m-sub">Declining but very high</div></div>
+          <div class="metric"><div class="m-label">FX reserves</div><div class="m-val c-teal">14.14%</div><div class="m-sub">GDP · strongest of all 5</div></div>
+          <div class="metric"><div class="m-label">Budget balance</div><div class="m-val c-amber">−2.5%</div><div class="m-sub">Persistent deficit</div></div>
+        </div>
+        <table class="vt">
+          <thead><tr><th style="width:22%">Variable</th><th style="width:14%">Year 0</th><th style="width:15%">Trend</th><th style="width:9%">Signal</th><th>Assessment</th></tr></thead>
+          <tbody>
+            <tr class="vt-group"><td colspan="5">Currency deficit</td></tr>
+            <tr><td class="vt-nm">Current account</td><td class="vt-mono c-amber">−2.59% GDP</td><td>Reversed from surplus</td><td><span class="pill pill-a">Caution</span></td><td class="vt-note">Swung from +1.1% surplus (y−2) to deficit at y0. Import growth persistently outpacing exports. Trend worsening as real appreciation compounds.</td></tr>
+            <tr><td class="vt-nm">Trade balance</td><td class="vt-mono c-red">−5.78% GDP</td><td>Deteriorated sharply</td><td><span class="pill pill-r">Risk</span></td><td class="vt-note">Near-balance at y−3 to −5.78% at y0. Real appreciation and consumption growth driving import surge domestic producers cannot match.</td></tr>
+            <tr class="vt-group"><td colspan="5">Foreign currency reserves</td></tr>
+            <tr><td class="vt-nm">FX reserves</td><td class="vt-mono c-teal">14.14% GDP</td><td>More than doubled</td><td><span class="pill pill-g">OK</span></td><td class="vt-note">Best reserve position of all five — 6.2 months import cover. Meaningful buffer providing time for policy adjustment before crisis becomes inevitable.</td></tr>
+            <tr class="vt-group"><td colspan="5">Exchange rate (E) and real rate (ε)</td></tr>
+            <tr><td class="vt-nm">Nominal rate</td><td class="vt-mono c-red">39.2 (base=100)</td><td>−61% cumulative</td><td><span class="pill pill-r">Risk</span></td><td class="vt-note">Deliberate crawling peg depreciation. But the −61% nominal fall has failed to prevent real appreciation — inflation dramatically exceeds the crawl rate throughout.</td></tr>
+            <tr><td class="vt-nm">Real effective rate ε</td><td class="vt-mono c-red">135.5</td><td>+35.5% appreciation</td><td><span class="pill pill-r">Risk</span></td><td class="vt-note">The central paradox: −61% nominal depreciation yet +35% real appreciation. Inflation at 20% annually undermines whatever nominal adjustment the crawl provides.</td></tr>
+            <tr><td class="vt-nm">Inflation</td><td class="vt-mono c-red">20.1%</td><td>Falling from 76.7%</td><td><span class="pill pill-a">Caution</span></td><td class="vt-note">Declining but still very high. Until inflation reaches single digits the crawling peg will continue losing real competitiveness each year.</td></tr>
+            <tr class="vt-group"><td colspan="5">Budget deficit · tax · debt cost</td></tr>
+            <tr><td class="vt-nm">Budget balance</td><td class="vt-mono c-amber">−2.5% GDP</td><td>Persistent ~2.5–3.8%</td><td><span class="pill pill-a">Caution</span></td><td class="vt-note">Reducing slowly but persistently present. Limits policy space to absorb shocks without risking the fiscal credibility built through reform.</td></tr>
+            <tr><td class="vt-nm">Tax revenues</td><td class="vt-mono c-teal">27.5% GDP</td><td>Stable ~26–30%</td><td><span class="pill pill-g">OK</span></td><td class="vt-note">Reasonable revenue base for a transition economy. Fiscal system functioning despite macro pressures.</td></tr>
+            <tr><td class="vt-nm">Money market rate</td><td class="vt-mono c-red">20.6%</td><td>Falling from 49.9%</td><td><span class="pill pill-r">Risk</span></td><td class="vt-note">Still very high in nominal terms. Debt servicing extremely expensive. Real rate near zero — inflation premium fully baked in. Crowding out private investment.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- SECTION: MATRIX -->
+      <div class="section-head" id="matrix">
+        <div class="section-label">05 · Comparative assessment</div>
+        <h2>Vulnerability matrix: all five countries across all nine variables</h2>
+      </div>
+
+      <div class="prose">
+        <p>The matrix below summarises the signal assessments for all five countries simultaneously, allowing direct comparison across vulnerability dimensions.</p>
+      </div>
+
+      <div class="matrix-wrap">
+        <table class="mtbl">
+          <thead>
+            <tr>
+              <th style="width:32%">Variable</th>
+              <th style="color:#3a6fa0;">A</th>
+              <th style="color:var(--ft-red);">B</th>
+              <th style="color:var(--ft-teal);">C</th>
+              <th style="color:var(--ft-amber);">D</th>
+              <th style="color:#7040a0;">E</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Current account deficit</td><td><span class="dot dot-a"></span></td><td><span class="dot dot-r"></span></td><td><span class="dot dot-r"></span></td><td><span class="dot dot-r"></span></td><td><span class="dot dot-a"></span></td></tr>
+            <tr><td>Trade balance</td><td><span class="dot dot-a"></span></td><td><span class="dot dot-r"></span></td><td><span class="dot dot-r"></span></td><td><span class="dot dot-r"></span></td><td><span class="dot dot-r"></span></td></tr>
+            <tr><td>FX reserve adequacy</td><td><span class="dot dot-a"></span></td><td><span class="dot dot-a"></span></td><td><span class="dot dot-g"></span></td><td><span class="dot dot-g"></span></td><td><span class="dot dot-g"></span></td></tr>
+            <tr><td>Nominal exchange rate pressure</td><td><span class="dot dot-g"></span></td><td><span class="dot dot-r"></span></td><td><span class="dot dot-g"></span></td><td><span class="dot dot-g"></span></td><td><span class="dot dot-r"></span></td></tr>
+            <tr><td>Real exchange rate overvaluation ε</td><td><span class="dot dot-a"></span></td><td><span class="dot dot-r"></span></td><td><span class="dot dot-r"></span></td><td><span class="dot dot-a"></span></td><td><span class="dot dot-r"></span></td></tr>
+            <tr><td>Inflation differential</td><td><span class="dot dot-a"></span></td><td><span class="dot dot-g"></span></td><td><span class="dot dot-a"></span></td><td><span class="dot dot-g"></span></td><td><span class="dot dot-r"></span></td></tr>
+            <tr><td>Budget balance</td><td><span class="dot dot-a"></span></td><td><span class="dot dot-a"></span></td><td><span class="dot dot-g"></span></td><td><span class="dot dot-g"></span></td><td><span class="dot dot-a"></span></td></tr>
+            <tr><td>Tax / revenue base</td><td><span class="dot dot-g"></span></td><td><span class="dot dot-r"></span></td><td><span class="dot dot-g"></span></td><td><span class="dot dot-g"></span></td><td><span class="dot dot-g"></span></td></tr>
+            <tr><td>Debt cost / interest rates</td><td><span class="dot dot-r"></span></td><td><span class="dot dot-g"></span></td><td><span class="dot dot-a"></span></td><td><span class="dot dot-a"></span></td><td><span class="dot dot-r"></span></td></tr>
+            <tr><td>Credit / domestic demand growth</td><td><span class="dot dot-r"></span></td><td><span class="dot dot-g"></span></td><td><span class="dot dot-a"></span></td><td><span class="dot dot-a"></span></td><td><span class="dot dot-a"></span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="legend">
+        <div class="legend-item"><span class="dot dot-r"></span> Risk signal</div>
+        <div class="legend-item"><span class="dot dot-a"></span> Caution</div>
+        <div class="legend-item"><span class="dot dot-g"></span> No concern</div>
+      </div>
+
+      <!-- OVERALL SCORES -->
+      <div class="score-grid">
+        <div class="sc">
+          <div class="sc-letter" style="color:rgba(58,111,160,0.25);">A</div>
+          <div class="sc-id">Industrialised · EMS<br>Likely UK ~1990</div>
+          <div class="sc-verdict pill pill-a">Medium risk</div>
+          <p class="sc-text">High real rates and inflation above anchor make peg defence costly. Contracting economy limits rate hike options. Thin reserves leave little room for error — the precise conditions that forced UK exit from EMS in September 1992.</p>
+        </div>
+        <div class="sc">
+          <div class="sc-letter" style="color:rgba(192,57,43,0.2);">B</div>
+          <div class="sc-id">Post-hyperinflation · Board<br>Likely Argentina ~1991</div>
+          <div class="sc-verdict pill pill-r">Crisis — past</div>
+          <p class="sc-text">Already suffered collapse. A 240% real appreciation and critically thin fiscal base (5.5% tax/GDP) create severe latent risk. Currency board rigidity means the next shock hits reserves immediately.</p>
+        </div>
+        <div class="sc">
+          <div class="sc-letter" style="color:rgba(13,118,128,0.15);">C</div>
+          <div class="sc-id">Small developing · USD peg<br>Likely Philippines ~1995</div>
+          <div class="sc-verdict pill pill-a">Medium-high</div>
+          <p class="sc-text">Most deceptive profile. Fiscal strength and rising reserves mask a 30% real overvaluation and a growing current account deficit funded entirely by capital inflows that could reverse without warning.</p>
+        </div>
+        <div class="sc">
+          <div class="sc-letter" style="color:rgba(158,84,0,0.18);">D</div>
+          <div class="sc-id">Export-led · OECD<br>Likely Korea ~1996</div>
+          <div class="sc-verdict pill pill-a">Medium-high</div>
+          <p class="sc-text">Excellent fiscal position but record current account deficit is alarming. High-investment model financed by rising external private debt mirrors exactly the Asian crisis profile.</p>
+        </div>
+        <div class="sc">
+          <div class="sc-letter" style="color:rgba(112,64,160,0.18);">E</div>
+          <div class="sc-id">Post-communist transition<br>Likely Poland ~1995</div>
+          <div class="sc-verdict pill pill-r">High risk</div>
+          <p class="sc-text">The crawling peg paradox: −61% nominal depreciation but +35% real appreciation. Inflation at 20% continuously undermines competitiveness. High nominal rates and persistent deficit limit all policy options.</p>
+        </div>
+      </div>
+
+    </div><!-- /main-col -->
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+
+      <div class="sb-block">
+        <div class="sb-label">Key indicators</div>
+        <div class="sb-stat">
+          <div class="sb-num" style="color:var(--ft-red);">19 mo</div>
+          <div class="sb-desc">Average interval between major currency crises, according to Krugman's 1999 estimate</div>
+        </div>
+        <div class="sb-stat">
+          <div class="sb-num" style="color:var(--ft-red);">$105bn</div>
+          <div class="sb-desc">Capital flow reversal in Asian-5 economies, 1996–97</div>
+        </div>
+        <div class="sb-stat">
+          <div class="sb-num">−91%</div>
+          <div class="sb-desc">Country B's exchange rate collapse prior to currency board stabilisation</div>
+        </div>
+      </div>
+
+      <div class="sb-block">
+        <div class="sb-label">Country B at a glance</div>
+        <div class="sb-mini"><div class="sb-mini-label">Real effective rate</div><div class="sb-mini-val c-red">340.3</div><div class="sb-mini-sub">+240% post-stabilisation appreciation</div></div>
+        <div class="sb-mini"><div class="sb-mini-label">Tax revenues</div><div class="sb-mini-val c-red">5.5%</div><div class="sb-mini-sub">of GDP — critically thin base</div></div>
+        <div class="sb-mini"><div class="sb-mini-label">Inflation</div><div class="sb-mini-val c-teal">4.3%</div><div class="sb-mini-sub">Down from &gt;100% — reform working</div></div>
+      </div>
+
+      <div class="sb-block">
+        <div class="sb-label">Country E at a glance</div>
+        <div class="sb-mini"><div class="sb-mini-label">Nominal rate change</div><div class="sb-mini-val c-red">−61%</div><div class="sb-mini-sub">Cumulative crawling peg fall</div></div>
+        <div class="sb-mini"><div class="sb-mini-label">Real rate ε</div><div class="sb-mini-val c-red">+35.5%</div><div class="sb-mini-sub">Appreciation despite nominal fall</div></div>
+        <div class="sb-mini"><div class="sb-mini-label">FX reserves</div><div class="sb-mini-val c-teal">14.14%</div><div class="sb-mini-sub">Best buffer of all five countries</div></div>
+      </div>
+
+      <div class="sb-block">
+        <div class="sb-label">Three warning signs</div>
+        <div class="sb-mini"><div class="sb-mini-label">Real appreciation</div><div class="sb-mini-val">ε↑</div><div class="sb-mini-sub">Nominal stability masking real overvaluation is the most common pre-crisis signature</div></div>
+        <div class="sb-mini"><div class="sb-mini-label">Current account</div><div class="sb-mini-val">CA↓</div><div class="sb-mini-sub">Deficits funded by capital inflows create an acute vulnerability to sudden stops</div></div>
+        <div class="sb-mini"><div class="sb-mini-label">Reserve depletion</div><div class="sb-mini-val">R↓</div><div class="sb-mini-sub">Falling reserves signal that defence of a peg is becoming unsustainable</div></div>
+      </div>
+
+    </div><!-- /sidebar -->
+
+  </div><!-- /article-body -->
+
+</div><!-- /article -->
+
+<footer>
+  <div class="foot-inner">
+    <div class="foot-text">HBS Case 9-799-088 · Kennedy &amp; Irwin (1999)<br>Data: IMF International Financial Statistics Yearbook</div>
+    <div class="foot-text" style="text-align:right;">Currency Crises Analysis<br>March 2026</div>
+  </div>
+</footer>
+
+<script>
+function showC(id, btn) {
+  document.querySelectorAll('.cpanel').forEach(p => p.classList.remove('on'));
+  document.querySelectorAll('.ctab').forEach(t => t.classList.remove('on'));
+  document.getElementById('cp-' + id).classList.add('on');
+  btn.classList.add('on');
+}
+
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('vis'); });
+}, { threshold: 0.08 });
+
+document.querySelectorAll('.tl-entry').forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
